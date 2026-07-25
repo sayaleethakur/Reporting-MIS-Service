@@ -1,0 +1,14 @@
+{
+  "LogLevel": "debug",
+  "postgres": {
+    "host": "localhost",
+    "port": 5432,
+    "username": "myuser",
+    "password": "mypassword",
+    "database": "mydatabase",
+    "sslMode": "disable"
+  },
+  "app": {
+    "port": "3000"
+  }
+}

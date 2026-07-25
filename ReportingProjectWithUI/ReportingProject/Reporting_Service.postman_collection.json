@@ -1,0 +1,208 @@
+{
+  "info": {
+    "_postman_id": "c1f77d33-91c8-47fb-bde6-8367a73f848c",
+    "name": "Reporting Service",
+    "description": "Postman collection to test the generic configuration-driven Reporting/MIS engine.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. List Report Templates",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/v1/reports",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "reports"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. Get Order Details (Full List)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"selected_columns\": [],\n  \"filters\": [],\n  \"sort\": [],\n  \"pagination\": {\n    \"limit\": 10,\n    \"offset\": 0\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/reports/order_details/data",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "reports",
+            "order_details",
+            "data"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Get Order Details (Filtered & Sorted)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"selected_columns\": [\n    \"order_id\",\n    \"order_date\",\n    \"customer_name\",\n    \"product_name\",\n    \"category_name\",\n    \"quantity\",\n    \"unit_price\"\n  ],\n  \"filters\": [\n    {\n      \"column_alias\": \"category_name\",\n      \"operator\": \"equals\",\n      \"values\": [\"Electronics\"]\n    },\n    {\n      \"column_alias\": \"quantity\",\n      \"operator\": \"gte\",\n      \"values\": [\"1\"]\n    }\n  ],\n  \"sort\": [\n    {\n      \"column_alias\": \"unit_price\",\n      \"direction\": \"DESC\"\n    }\n  ],\n  \"pagination\": {\n    \"limit\": 5,\n    \"offset\": 0\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/reports/order_details/data",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "reports",
+            "order_details",
+            "data"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Get Sales Summary (Aggregated & Grouped)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"selected_columns\": [\n    \"category_name\",\n    \"quantity_sold\",\n    \"total_revenue\"\n  ],\n  \"sort\": [\n    {\n      \"column_alias\": \"total_revenue\",\n      \"direction\": \"DESC\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/reports/sales_summary/data",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "reports",
+            "sales_summary",
+            "data"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. Export Order Details (Excel)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"selected_columns\": [\n    \"order_id\",\n    \"order_date\",\n    \"customer_name\",\n    \"product_name\",\n    \"category_name\",\n    \"quantity\",\n    \"unit_price\"\n  ],\n  \"filters\": [\n    {\n      \"column_alias\": \"order_status\",\n      \"operator\": \"equals\",\n      \"values\": [\"COMPLETED\"]\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/reports/order_details/export",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "reports",
+            "order_details",
+            "export"
+          ],
+          "query": [
+            {
+              "key": "format",
+              "value": "xlsx"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. Export Order Details (CSV)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"selected_columns\": [\n    \"order_id\",\n    \"customer_name\",\n    \"product_name\",\n    \"quantity\",\n    \"unit_price\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/reports/order_details/export",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "reports",
+            "order_details",
+            "export"
+          ],
+          "query": [
+            {
+              "key": "format",
+              "value": "csv"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

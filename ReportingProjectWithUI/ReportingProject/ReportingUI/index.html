@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporting & MIS Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">📊</div>
+                <h2>MIS Engine</h2>
+            </div>
+            
+            <div class="control-group">
+                <label for="reportSelect">1. Choose Report Template</label>
+                <select id="reportSelect" class="form-control">
+                    <option value="">-- Select Template --</option>
+                </select>
+                <p id="reportDesc" class="template-desc"></p>
+            </div>
+
+            <div class="control-group disabled" id="columnsSection">
+                <label>2. Select Columns to Project</label>
+                <div class="checkbox-actions">
+                    <button type="button" id="selectAllCols" class="btn-link">Select All</button>
+                    <button type="button" id="deselectAllCols" class="btn-link">Clear</button>
+                </div>
+                <div id="columnsContainer" class="checkbox-container">
+                    <span class="placeholder-text">Please choose a report first.</span>
+                </div>
+            </div>
+
+            <div class="control-group disabled" id="sortSection">
+                <label for="sortColumnSelect">3. Sort Results</label>
+                <div class="sort-row">
+                    <select id="sortColumnSelect" class="form-control">
+                        <option value="">-- Do Not Sort --</option>
+                    </select>
+                    <select id="sortDirSelect" class="form-control">
+                        <option value="ASC">ASC (A-Z)</option>
+                        <option value="DESC">DESC (Z-A)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>4. Page Limits</label>
+                <div class="limit-row">
+                    <select id="limitSelect" class="form-control">
+                        <option value="5">5 rows</option>
+                        <option value="10" selected>10 rows</option>
+                        <option value="25">25 rows</option>
+                        <option value="50">50 rows</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Dynamic Query Workspace</h1>
+                <div class="actions">
+                    <button id="runQueryBtn" class="btn btn-primary" disabled>Run Query</button>
+                    <button id="exportExcelBtn" class="btn btn-secondary" disabled>📥 Export Excel</button>
+                    <button id="exportCSVBtn" class="btn btn-secondary" disabled>📄 Export CSV</button>
+                </div>
+            </header>
+
+            <!-- Filters Section -->
+            <section class="workspace-section disabled" id="filtersSection">
+                <div class="section-header">
+                    <h2>Active Search Filters</h2>
+                    <button id="addFilterBtn" class="btn btn-outline-primary">+ Add Filter</button>
+                </div>
+                <div id="filtersList" class="filters-list">
+                    <span class="placeholder-text">No active filters. Click "+ Add Filter" to filter the dataset.</span>
+                </div>
+            </section>
+
+            <!-- Data Table Section -->
+            <section class="workspace-section data-section">
+                <div class="section-header">
+                    <h2>Report Output</h2>
+                    <span id="recordCount" class="badge">0 Records</span>
+                </div>
+
+                <div class="table-scroll-container">
+                    <table id="resultsTable" class="results-table">
+                        <thead>
+                            <tr>
+                                <th class="table-placeholder">No template selected. Please choose a report template in the sidebar to begin.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="table-placeholder">Data will load here.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination Footer -->
+                <div class="pagination-footer disabled" id="paginationFooter">
+                    <span id="pageInfo">Showing 0 to 0 of 0 entries</span>
+                    <div class="pagination-buttons">
+                        <button id="prevPageBtn" class="btn btn-small" disabled>Previous</button>
+                        <button id="nextPageBtn" class="btn btn-small" disabled>Next</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
